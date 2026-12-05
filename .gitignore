@@ -33,3 +33,25 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+
+# Android Studio
+.idea/
+*.iml
+
+# Build Output
+build/
+app/build/
+
+# Local SDK Pfad
+local.properties
+
+# Caches
+.gradle/
+
+# Logfiles
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
