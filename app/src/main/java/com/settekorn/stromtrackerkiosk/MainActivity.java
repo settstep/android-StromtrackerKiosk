@@ -10,7 +10,7 @@ import android.view.View;
 
 import android.view.WindowManager;
 
-
+import android.os.Handler;
 
 
 
@@ -19,6 +19,8 @@ public class MainActivity extends AppCompatActivity {
 
     private static final String URL =
             "http://192.168.0.129:8086";
+    private Handler handler = new Handler();
+    private WebView webView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,14 +30,17 @@ public class MainActivity extends AppCompatActivity {
 
         hideSystemUI();
 
-        WebView webView = findViewById(R.id.webView);
+        webView = findViewById(R.id.webView);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
 
         webView.loadUrl(URL);
 
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+
+        handler.postDelayed(reloadRunnable, 60000);
     }
 
     private void hideSystemUI() {
@@ -54,6 +59,25 @@ public class MainActivity extends AppCompatActivity {
         if (hasFocus) {
             hideSystemUI();
         }
+    }
+
+    private Runnable reloadRunnable = new Runnable() {
+        @Override
+        public void run() {
+
+            if (webView != null) {
+                webView.reload();
+            }
+
+            handler.postDelayed(this, 60000);
+        }
+    };
+
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        handler.removeCallbacks(reloadRunnable);
     }
 }
 
