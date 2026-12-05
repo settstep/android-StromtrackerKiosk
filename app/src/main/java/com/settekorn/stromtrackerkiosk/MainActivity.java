@@ -18,7 +18,7 @@ import android.os.Handler;
 public class MainActivity extends AppCompatActivity {
 
     private static final String URL =
-            "http://192.168.0.129:8086";
+            "http://192.168.0.129:8086/?kiosk=1";
     private Handler handler = new Handler();
     private WebView webView;
 
